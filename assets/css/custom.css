@@ -1,0 +1,64 @@
+.single_product .product__price_download .item_action .remove_from_cart span {
+    background-color: transparent;
+    color: #ff6a6d;
+}
+
+.cart-action {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    margin-bottom: 15px;
+    align-items: center;
+    background-color: #f9f9f9;
+    width: fit-content;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.cart-action input {
+    width: 50px;
+    height: 35px;
+    border-color: transparent;
+    background-color: #f9f9f9;
+    color: #3c3c3c !important;
+}
+
+.cart-action .btn-cart {
+    color: #3c3c3c !important;
+    background-color: transparent;
+    padding: 4px 8px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.text-price-modal {
+    font-size: 20px;
+    color: #eac230;
+    font-weight: 600;
+    display: block;
+    margin-top: 4px;
+}
+
+.text-primary {
+    color: #eac230 !important;
+}
+
+.product--card3 .product-desc {
+    min-height: 160px;
+}
+
+.contact_tile {
+    height: 350px;
+}
+
+.btn-primary:hover {
+    background-color: #ae8c11 !important;
+}
+
+.btn-primary:active {
+    background-color: #ae8c11 !important;
+}
+
+.breadcrumb ul li.active a {
+    color: #1e262f !important;
+}
