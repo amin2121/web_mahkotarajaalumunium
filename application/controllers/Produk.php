@@ -16,12 +16,12 @@ class Produk extends CI_Controller{
 
     if ($limit <= 0) $limit = 6;
 
-    $page   = (int) $this->input->get('page', true);
-    $offset = ($page > 1) ? ($page - 1) * $limit : 0;
+      $page   = (int) $this->input->get('page', true);
+      $offset = ($page > 1) ? ($page - 1) * $limit : 0;
 
-    $data['data_produk'] = $this->model->data_produk_result($limit, $offset, $cari, $kategori, $sort);
-    $data['data_jenis_barang'] = $this->model->data_jenis_barang_result();
-    $total_data = $this->model->data_produk_count($cari, $kategori);
+      $data['data_produk'] = $this->model->data_produk_result($limit, $offset, $cari, $kategori, $sort);
+      $data['data_jenis_barang'] = $this->model->data_jenis_barang_result();
+      $total_data = $this->model->data_produk_count($cari, $kategori);
 
     $data['pagination'] = [
       'total_rows' => $total_data,

@@ -84,7 +84,12 @@
             <div class="row">
                 <div class="col-md-12">
                     <div class="featured-product-slider prod-slider2" data-aos="fade-up">
-                        <?php foreach($produk_hightlight as $key => $value) : ?>
+                        <?php foreach($produk_highlight as $key => $value) :
+                            $foto_barang_kecil = [];
+                            if($value['foto_barang_list'] != null) {
+                                $foto_barang_kecil = explode(',', $value['foto_barang_list']);
+                            }
+                         ?>
                             <div class="featured__single-slider">
                                 <div class="featured__preview-img">
                                     <!-- <img src="images/featprod.jpg" alt="Featured products"> -->
@@ -96,12 +101,29 @@
                                 </div>
 
                                 <div class="featured__product-description">
-                                    <div class="product-desc desc--featured">
+                                    <?php if($value['foto_barang_list'] != null) : ?>
+                                        <div class="product_foto_container">
+                                            <?php foreach($foto_barang_kecil as $key_foto => $value_foto) : ?>
+                                            <div class="product_foto_thumb">
+                                                <img src="<?= base_url('assets/foto_barang/'.$value_foto); ?>" alt="Foto Barang Kecil" style="object-fit: cover; object-position: bottom;">
+                                            </div>
+                                            <?php endforeach ?>
+                                        </div>
+                                    <?php endif ?>
+
+                                    <div class="product-desc desc--featured mt-4">
                                         <a href="<?php echo base_url(); ?>produk/detail/<?php echo $value['id_jenis_barang']; ?>" class="product_title">
                                             <h4><?= $value['nama_jenis_barang'] ?></h4>
                                         </a>
                                     </div>
-                                    <!-- end /.product-desc -->
+
+                                    <div>
+                                        <?php if($value['kualitas_list'] != "" || $value['kualitas_list'] != null) : ?>
+                                        <p><b>Kualitas :</b> <?= $value['kualitas_list'] ?></p>
+                                        <?php else : ?>
+                                        <p><b>Kualitas :</b> Tidak ada kualitas</p>
+                                        <?php endif ?>
+                                    </div>
 
                                     <div class="product_data">
                                         <!-- end /.tags -->

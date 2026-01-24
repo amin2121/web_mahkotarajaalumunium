@@ -112,9 +112,9 @@
                 <div class="product product--card product--card3">
                     <div class="product__thumbnail">
                         <?php if($dp['foto_barang'] != "" || $dp['foto_barang'] != null) : ?>
-                            <img src="<?= base_url(); ?>assets/foto_barang/<?= $dp['foto_barang'] ?>" id="img-barang" alt="<?= $dp['nama_jenis_barang'] ?>" style="max-height: 220px; width: 100%;object-fit: cover; object-position: top;">
+                            <img src="<?= base_url(); ?>assets/foto_barang/<?= $dp['foto_barang'] ?>" id="img-barang" alt="<?= $dp['nama_jenis_barang'] ?>" style="min-height: 220px; max-height: 220px; width: 100%;object-fit: cover; object-position: top;">
                         <?php else : ?>
-                            <img src="<?php echo base_url(); ?>assets/images/noimage.png" alt="Noimage" style="max-height: 220px; width: 100%;object-fit: cover; object-position: center;">
+                            <img src="<?php echo base_url(); ?>assets/images/noimage.png" alt="Noimage" style="min-height: 220px; max-height: 220px; width: 100%;object-fit: cover; object-position: center;">
                         <?php endif ?>
                         <div class="prod_btn">
                             <a href="<?php echo base_url(); ?>produk/detail/<?php echo $dp['id_jenis_barang']; ?>" class="transparent btn--sm btn--round">Detail</a>

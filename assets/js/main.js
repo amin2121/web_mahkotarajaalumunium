@@ -219,15 +219,6 @@
 
 
     /* custom slick slider navigation */
-    function slickCustomTrigger(slider, prev, next) {
-        prev.on('click', function () {
-            slider.slick('slickNext');
-        });
-        next.on('click', function () {
-            slider.slick('slickPrev');
-        });
-    }
-
 
     /* featured product slider */
     var $featuredProd = $('.prod-slider1');
@@ -333,34 +324,10 @@
 
 
     // this is product preview slider
-    $('.item__preview-slider').slick({
-        slidesToShow: 1,
-        slidesToScroll: 1,
-        arrows: false,
-        fade: true,
-        asNavFor: '.thumb-slider'
-    });
-
-    var thumbSlider = $('.thumb-slider');
-    thumbSlider.slick({
-        slidesToShow: 5,
-        slidesToScroll: 1,
-        arrows: false,
-        focusOnSelect: false,
-        asNavFor: '.item__preview-slider',
-        responsive: [
-            {
-                breakpoint: 479,
-                settings: {
-                    slidesToShow: 3
-                }
-            }
-        ]
-    });
 
     // assign custom trigger for thubmSlider
-    slickCustomTrigger(thumbSlider, $('.thumb-nav .nav-left'), $('.thumb-nav .nav-right'));
-
+    initSlick()
+    // slickCustomTrigger($('.thumb-slider'), $('.thumb-nav .nav-left'), $('.thumb-nav .nav-right'));
 
     /* trumbowyg init*/
     var trmbg_container = $('#trumbowyg-demo');
@@ -403,3 +370,50 @@
         }, 'xml');
     });
 })(jQuery);
+
+function initSlick() {
+    if ($('.item__preview-slider').hasClass("slick-initialized")) {
+        $('.item__preview-slider').slick("unslick"); // destroy
+    }
+
+    $('.item__preview-slider').slick({
+        slidesToShow: 1,
+        slidesToScroll: 1,
+        arrows: false,
+        fade: true,
+        asNavFor: '.thumb-slider'
+    });
+
+    if ($('.thumb-slider').hasClass("slick-initialized")) {
+        $('.thumb-slider').slick("unslick"); // destroy
+    }
+
+    $('.thumb-slider').slick({
+        slidesToShow: 5,
+        slidesToScroll: 1,
+        arrows: false,
+        prevArrow: $('.thumb-nav .nav-left'),
+        nextArrow: $('.thumb-nav .nav-right'),
+        focusOnSelect: false,
+        asNavFor: '.item__preview-slider',
+        responsive: [
+            {
+                breakpoint: 479,
+                settings: {
+                    slidesToShow: 3
+                }
+            }
+        ]
+    });
+}
+
+// function slickCustomTrigger(slider, prev, next) {
+//     prev.on('click', function () {
+//         $('.thumb-slider').slick('slickNext');
+//         console.log('test', $('.thumb-slider').slick('slickNext'))
+//     });
+//     next.on('click', function () {
+//         $('.thumb-slider').slick('slickPrev');
+//         console.log('test', $('.thumb-slider').slick('slickPrev'))
+//     });
+// }

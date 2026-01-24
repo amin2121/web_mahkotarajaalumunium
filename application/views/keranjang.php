@@ -160,7 +160,7 @@
                                             <div>
                                                 <div class="cart-action">
                                                     <span class="btn-cart" onclick="update_qty(${item.id_barang}, 'minus')"><i class="ri-subtract-line"></i></span>
-                                                    <input type="text" id="qty-item-${item.id_barang}" value="${item.qty}" style="text-align: center;">
+                                                    <input type="text" readonly onkeyup="FormatCurrency(this);" id="qty-item-${item.id_barang}" value="${item.qty}" style="text-align: center;">
                                                     <span class="btn-cart" onclick="update_qty(${item.id_barang}, 'plus')"><i class="ri-add-line"></i></span>
                                                 </div>
                                             </div>
