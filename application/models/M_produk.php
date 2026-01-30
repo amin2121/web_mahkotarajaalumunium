@@ -12,7 +12,7 @@ class M_produk extends CI_Model {
     $where_kategori = '';
     if (!empty($kategori)) {
       $kategori = (int) $kategori;
-      $where_kategori = " AND a.id_jenis_barang = $kategori";
+      $where_kategori = " AND a.id = $kategori";
     }
 
     $order = "ORDER BY a.id ASC";
@@ -112,7 +112,7 @@ class M_produk extends CI_Model {
     $where_kategori = '';
     if (!empty($kategori)) {
       $kategori = (int) $kategori;
-      $where_kategori = "AND a.id_jenis_barang = $kategori";
+      $where_kategori = "AND a.id = $kategori";
     }
 
     return $this->db->query("SELECT

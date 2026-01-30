@@ -11,6 +11,9 @@ class Produk extends CI_Controller{
     $kategori = $this->input->get('kategori', true);
     $sort = $this->input->get('sort', true);
     $limit = (int) $this->input->get('limit', true);
+    $data['kategori'] = $kategori;
+    $data['sort'] = $sort;
+    $data['limit'] = $limit;
     $data['nomor_telepon'] = $this->db->get('nomor_wa')->row_array()['nomor_wa'];
     $data['sosial_media'] = $this->db->get('sosial_media')->row_array();
 

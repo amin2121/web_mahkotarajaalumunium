@@ -1,4 +1,4 @@
-<form method="get" action="<?php echo base_url('produk'); ?>">
+<form method="get" id="filter-form" action="<?php echo base_url('produk'); ?>">
 <!--================================
     START SEARCH AREA
 =================================-->
@@ -50,10 +50,10 @@
                 <div class="filter-bar">
                     <div class="filter__option filter--select">
                         <div class="select-wrap">
-                            <select name="kategori">
+                            <select name="kategori" id="kategori">
                                 <option value="">Kategori Semua</option>
                                 <?php foreach ($data_jenis_barang as $djb): ?>
-                                  <option value="<?php echo $djb['id']; ?>"><?php echo $djb['nama_jenis_barang']; ?></option>
+                                  <option value="<?php echo $djb['id']; ?>" <?= $kategori == $djb['id'] ? 'selected' : '' ?>><?php echo $djb['nama_jenis_barang']; ?></option>
                                 <?php endforeach; ?>
                             </select>
                             <span class="lnr lnr-chevron-down"></span>
@@ -63,9 +63,9 @@
 
                     <div class="filter__option filter--select">
                         <div class="select-wrap">
-                            <select name="sort">
-                                <option value="low" <?php echo $this->input->get('sort')=='low'?'selected':'' ?>>Harga : Terendah ke Tertinggi</option>
-                                <option value="high" <?php echo $this->input->get('sort')=='high'?'selected':'' ?>>Harga : Tertinggi ke Terendah</option>
+                            <select name="sort" id="sort">
+                                <option value="low" <?= $sort == 'low' ? 'selected' : '' ?>>Harga : Terendah ke Tertinggi</option>
+                                <option value="high" <?= $sort == 'high' ? 'selected' : '' ?>>Harga : Tertinggi ke Terendah</option>
                             </select>
                             <span class="lnr lnr-chevron-down"></span>
                         </div>
@@ -74,9 +74,9 @@
 
                     <div class="filter__option filter--select">
                         <div class="select-wrap">
-                            <select name="limit">
+                            <select name="limit" id="limit">
                               <?php foreach ([6,12,24] as $l): ?>
-                                  <option value="<?php echo $l ?>" <?php echo ($this->input->get('limit')==$l?'selected':'') ?>>Tampil <?php echo $l ?> Data</option>
+                                  <option value="<?php echo $l ?>" <?= $limit == $l ? 'selected' : '' ?>>Tampil <?php echo $l ?> Data</option>
                               <?php endforeach; ?>
                             </select>
                             <span class="lnr lnr-chevron-down"></span>
@@ -235,3 +235,11 @@
 <!--================================
     END CALL TO ACTION AREA
 =================================-->
+
+<script>
+    $(document).ready(function() {
+        $('#kategori, #sort, #limit').change(function() {
+            window.location.href = '<?= base_url('produk?') ?>' + $(`#filter-form`).serialize();
+        });
+    });
+</script>
